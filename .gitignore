@@ -1,0 +1,4 @@
+# Keep the unblurred project sources local. Only previews go on the site.
+/galeria/archimedes-*.png
+/galeria/menlo/archimedes-*.png
+/galeria/menlo/lab-*.png

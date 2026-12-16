@@ -1,0 +1,207 @@
+.achievements {
+  --section-space: clamp(32px, 3.1vw, 52px);
+  padding-bottom: 32px;
+  overflow: clip;
+  line-height: 1.5;
+}
+.achievements button {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.achievements :is(button, a):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.credentials-header, .credential-controls, .credential-navigation, .credential-dots {
+  display: flex;
+  align-items: center;
+}
+.credentials-header {
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+}
+.credentials-header .section-tag {
+  color: var(--accent-dark);
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+.credentials-header .section-title {
+  font-size: clamp(32px, 3.15vw, 46px);
+  letter-spacing: -.02em;
+  margin: 0;
+}
+.credential-controls { gap: 8px; }
+.credential-counter {
+  color: #676767;
+  margin-right: 14px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+.credential-counter b { color: var(--accent-dark); }
+.achievements .credential-control {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid var(--line);
+  transition: color .2s, background .2s;
+}
+.credential-control svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.achievements .credential-control:is(:hover, :focus-visible) {
+  color: white;
+  background: var(--ink);
+}
+.credential-stage {
+  position: relative;
+  height: clamp(320px, 28vw, 460px);
+  margin: clamp(24px, 2.25vw, 36px) auto 21px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.achievements .credential-sheet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  overflow: hidden;
+  border-radius: 7px;
+  background: white;
+  box-shadow: 0 2px 4px #13254210, 0 13px 24px -10px #1e2e472b;
+  transform: translate(-50%, -50%) translateX(var(--offset)) perspective(1400px) rotateY(var(--tilt)) scale(var(--scale));
+}
+.credential-stage.ready .credential-sheet {
+  transition: transform .54s cubic-bezier(.21,.72,.22,1), opacity .4s ease;
+}
+.credential-sheet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.achievements .credential-sheet[data-distance="0"] {
+  box-shadow: 0 2px 4px #1019230c, 0 16px 35px -13px #192d5140;
+  cursor: zoom-in;
+}
+.credential-sheet[data-distance="1"] { opacity: .9; }
+.credential-sheet[data-distance="2"] { opacity: .66; }
+.credential-sheet:hover { opacity: 1; }
+.credential-sheet[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+.credential-info {
+  text-align: center;
+  max-width: 790px;
+  margin: auto;
+  padding-top: 9px;
+}
+.credential-issuer {
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .095em;
+}
+.credential-info h3 {
+  font: bold clamp(24px, 2.1vw, 32px)/1.12 'DM Serif Display', Georgia, serif;
+  margin: 8px 0 9px;
+  letter-spacing: -.02em;
+}
+.credential-info p {
+  max-width: 710px;
+  margin: auto;
+  color: #484848;
+  font-size: clamp(14px, 1.18vw, 16px);
+  line-height: 1.55;
+  text-wrap: pretty;
+  hyphens: none;
+}
+.credential-navigation { justify-content: center; gap: 16px; margin-top: 17px; }
+.credential-dots button {
+  width: clamp(15px, 4vw, 18px);
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.credential-dots button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9px;
+  background: #b1b7c0;
+}
+.credential-dots button:hover::before, .credential-dots [aria-current="true"]::before { background: var(--accent); }
+.credential-dots [aria-current="true"] { width: 32px; }
+.credential-dots [aria-current="true"]::before { width: 26px; }
+.achievements .credential-play {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border-color: #c9cdd2;
+}
+.credential-play svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
+.credential-play[aria-pressed="true"] .play-icon,
+.credential-play[aria-pressed="false"] .pause-icon { display: none; }
+
+body:has(.credential-viewer[open]) { overflow: hidden; }
+.credential-viewer {
+  max-height: 96dvh;
+  max-width: 95vw;
+  margin: auto;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.credential-viewer::backdrop { background: #0b111cd6; }
+.credential-document { max-height: calc(95dvh - 68px); overflow: auto; }
+.credential-document button { display: block; margin: auto; cursor: zoom-in; }
+.credential-document img {
+  display: block;
+  width: auto;
+  max-width: 95vw;
+  max-height: calc(95dvh - 68px);
+}
+.credential-document button[aria-pressed="true"] { cursor: zoom-out; }
+.credential-document button[aria-pressed="true"] img {
+  max-width: none;
+  max-height: none;
+  width: max(100vw, 870px);
+}
+.credential-viewer .credential-controls {
+  padding: 10px 16px;
+  justify-content: space-between;
+  border-top: 1px solid #eee;
+}
+.credential-viewer a { color: var(--accent-dark); font-size: 14px; font-weight: 600; text-decoration: none; }
+.credential-viewer a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .credential-stage { height: clamp(260px, 36vw, 325px); margin-top: 34px; }
+}
+@media (max-width: 640px) {
+  .credentials-header { display: block; }
+  .credentials-header .section-title { font-size: clamp(28px, 7.5vw, 35px); text-wrap: balance; }
+  .credentials-header .credential-controls { margin-top: 18px; }
+  .credential-counter { margin-right: auto; font-size: 14px; }
+  .achievements .credential-controls button { width: 39px; height: 39px; }
+  .credential-stage { height: clamp(260px, 82vw, 365px); margin-block: 13px 16px; }
+  .credential-info { padding-top: 4px; }
+  .credential-issuer { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credential-stage.ready .credential-sheet, .achievements .credential-control { transition: none; }
+}
