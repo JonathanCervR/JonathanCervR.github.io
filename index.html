@@ -113,7 +113,13 @@ section {
 .achievements{background:var(--white)}
 .contact{background:var(--navy);text-align:center;position:relative;overflow:hidden}
 .contact::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(46,139,240,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(46,139,240,0.04) 1px,transparent 1px);background-size:55px 55px}
-.contact .section-tag,.contact .section-title,.contact .section-sub,.contact .contact-links,.contact>a{position:relative;z-index:1}
+.contact .section-tag,.contact .section-title,.contact .section-sub,.contact .contact-links,.contact-actions{position:relative;z-index:1}
+.contact-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.85rem}
+.contact-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:13px 26px}
+@media(max-width:540px){
+  .contact-actions{flex-direction:column;max-width:18rem;margin:auto}
+  .contact-actions a{padding-inline:12px}
+}
 .contact .section-title{color:var(--white)}
 .contact .section-sub{color:rgba(255,255,255,.4);margin:0 auto 2rem}
 .contact-links{display:flex;justify-content:center;gap:.85rem;flex-wrap:wrap;margin-top:1.75rem}
@@ -250,6 +256,8 @@ nav {background:rgba(255,255,255,.96); border-color:var(--line)}
 .contact .section-title {color:var(--accent)}
 .contact .btn-primary {background:var(--accent); border-color:var(--accent)}
 .contact .btn-primary:is(:hover,:focus-visible) {background:var(--accent-dark); border-color:var(--accent-dark)}
+.contact .btn-outline {color:var(--accent-dark);border-color:var(--accent);font-weight:600}
+.contact .btn-outline:is(:hover,:focus-visible) {background:var(--accent-soft);border-color:var(--accent-dark)}
 .stat-label,.proj-body p,.skill-card p,.modal-section p,.contact .section-sub {text-align:start;hyphens:none}
 .hero-stats,.tl-company,.modal-nav {border-color:var(--line)}
 .stat-label {color:var(--graphite);font-weight:500}
@@ -1247,7 +1255,15 @@ nav {background:rgba(255,255,255,.96); border-color:var(--line)}
   <div class="section-tag" data-es="¿Hablamos?" data-en="Let's talk">Let's talk</div>
   <h2 class="section-title" data-es="Contacto" data-en="Contact">Contact</h2>
   <p class="section-sub" data-es="Abierto a oportunidades, colaboraciones y proyectos de innovación." data-en="Open to opportunities, collaborations, and innovation projects.">Open to opportunities, collaborations, and innovation projects.</p>
-  <a href="mailto:jonathancerv02@gmail.com" class="btn-primary" style="font-size:.93rem;padding:13px 32px;">jonathancerv02@gmail.com</a>
+  <div class="contact-actions">
+    <a href="mailto:jonathancerv02@gmail.com" class="btn-primary">jonathancerv02@gmail.com</a>
+    <a href="Jonathan_Cervantes_Resume.pdf" download="Jonathan_Cervantes_Resume.pdf" type="application/pdf" class="btn-outline">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+      </svg>
+      <span data-es="Descargar CV" data-en="Download CV">Download CV</span>
+    </a>
+  </div>
   <div class="contact-links">
     <a class="contact-link" href="tel:+524776734912">📞 +52 477 673 4912</a>
     <a class="contact-link" href="https://www.linkedin.com/in/jonathancervantes/">💼 LinkedIn</a>
